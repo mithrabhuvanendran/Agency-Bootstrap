@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agency</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      .team p {
+        cursor: pointer;
+      }
+
+      .company img {
+        filter: grayscale(100%);
+        opacity: 40%;
+        cursor: pointer;
+      }
+
+      .about .line {
+        width: 3px;
+        height: 85%;
+        background: rgb(151, 151, 151);
+        position: absolute;
+        top: 48%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 1;
+      }
+
+      .about .intersect {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        z-index: 2;
+        transform: translate(-50%, -50%);
+      }
+
+      .about .intersect-1 {
+        position: absolute;
+        top: 80%;
+        left: 50%;
+      }
+
+      .about .intersect figure,
+      .about .intersect figure div {
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+      }
+
+      .contact {
+        background-image: url(images/map.png);
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-color: rgb(36, 36, 36);
+      }
+
+      .contact input::placeholder,
+      .contact textarea::placeholder {
+        color: rgb(166, 165, 165);
+        font-weight: bold;
+      }
+
+      footer p {
+        cursor: pointer;
+      }
+
+      @media (max-width: 1200px) {
+        .about .intersect figure,
+        .about .intersect figure div {
+          width: 150px;
+          height: 150px;
+        }
+      }
+
+      @media (max-width: 992px) {
+        .about .intersect figure,
+        .about .intersect figure div {
+          width: 100px;
+          height: 100px;
+        }
+
+        .about .line {
+          height: 83%;
+          top: 50%;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .about .intersect figure,
+        .about .intersect figure div {
+          width: 70px;
+          height: 70px;
+        }
+
+        .about .intersect figure div p {
+          font-size: 9px;
+        }
+
+        .about .line {
+          left: 10%;
+        }
+
+        .about .intersect {
+          left: 10%;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .about .intersect figure,
+        .about .intersect figure div {
+          width: 60px;
+          height: 60px;
+        }
+
+        .about .intersect figure div p {
+          font-size: 7px;
+        }
+
+        .about .line {
+          height: 87%;
+          top: 50%;
+          left: 11%;
+        }
+
+        .about .intersect {
+          top: 30%;
+          left: 11%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main
+      class="position-relative"
+      style="
+        background-image: url(images/header-bg.jpg);
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+      "
+    >
+      <header class="">
+        <nav
+          class="navbar navbar-expand-lg p-lg-3 ps-lg-5 pe-lg-5 fixed-top bg-black"
+        >
+          <div class="container-fluid">
+            <a
+              class="navbar-brand flex-grow-1 fs-3 text-warning fst-italic"
+              href="#"
+              >Start Bootstrap</a
+            >
+            <button
+              class="navbar-toggler bg-white"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarNav"
+              aria-controls="navbarNav"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <span class="navbar-toggler-icon sticky-top"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+              <ul class="navbar-nav flex-grow-1 justify-content-end gap-4">
+                <li class="nav-item">
+                  <a
+                    class="nav-link active text-white"
+                    aria-current="page"
+                    href="#services"
+                    >SERVICES</a
+                  >
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link fs-6 text-white" href="#portfolio"
+                    >PORTFOLIO</a
+                  >
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link fs-6 text-white" href="#about">ABOUT</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link fs-6 text-white" href="#team">TEAM</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link fs-6 text-white" href="#contact"
+                    >CONTACT</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </nav>
+      </header>
+      <section class="d-grid place-items-center" style="height: 93vh">
+        <div
+          class="d-flex flex-column align-items-center justify-content-center mb-3"
+        >
+          <div class="p-2 fs-1 text-white fst-italic">
+            Welcome To Our Studio!
+          </div>
+          <div
+            class="p-2 fw-bold text-white text-center"
+            style="font-size: clamp(2rem, 2rem + 2vw, 4.5rem)"
+          >
+            IT'S NICE TO MEET YOU!
+          </div>
+          <button
+            type="button"
+            class="btn btn-warning p-3 fs-6 pt-md-4 pb-md-4 ps-md-5 pe-md-5 fw-bold text-white m-5"
+          >
+            TELL ME MORE
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <section
+      id="services"
+      class="services d-grid place-items-center p-5 ps-3 pe-3 p-lg-5"
+    >
+      <div class="d-flex flex-column">
+        <div class="d-flex flex-column align-items-center mb-3">
+          <div class="p-2 fs-1 fw-bold">SERVICES</div>
+          <p class="p-2 text-secondary fst-italic fs-5 fw-semibold text-center">
+            Lorem ipsum dolor sit amet consectetur.
+          </p>
+        </div>
+
+        <div class="container text-center">
+          <div class="row">
+            <div class="col col-12 col-sm-6 col-lg-4">
+              <div class="d-flex flex-column mb-3">
+                <div
+                  class="d-flex align-items-center justify-content-center w-100"
+                >
+                  <button
+                    type="button"
+                    class="btn btn-warning p-4 rounded-circle text-white"
+                    style="font-size: 3.5rem"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i>
+                  </button>
+                </div>
+                <div class="p-2 fw-bold fs-3">E-Commerce</div>
+                <p class="p-2 text-secondary">
+                  Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                  Minima maxime quam architecto quo inventore harum ex magni,
+                  dicta impedit.
+                </p>
+              </div>
+            </div>
+            <div class="col col-12 col-sm-6 col-lg-4">
+              <div class="d-flex flex-column mb-3">
+                <div
+                  class="d-flex align-items-center justify-content-center w-100"
+                >
+                  <button
+                    type="button"
+                    class="btn btn-warning p-4 rounded-circle text-white"
+                    style="font-size: 3.5rem"
+                  >
+                    <i class="fa-solid fa-laptop"></i>
+                  </button>
+                </div>
+                <div class="p-2 fw-bold fs-3">Responsive Design</div>
+                <p class="p-2 text-secondary">
+                  Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                  Minima maxime quam architecto quo inventore harum ex magni,
+                  dicta impedit.
+                </p>
+              </div>
+            </div>
+            <div class="col col-12 col-sm-6 col-lg-4">
+              <div class="d-flex flex-column mb-3">
+                <div
+                  class="d-flex align-items-center justify-content-center w-100"
+                >
+                  <button
+                    type="button"
+                    class="btn btn-warning p-4 rounded-circle text-white"
+                    style="font-size: 3.5rem"
+                  >
+                    <i class="fa-solid fa-lock"></i>
+                  </button>
+                </div>
+                <div class="p-2 fw-bold fs-3">Web Security</div>
+                <p class="p-2 text-secondary">
+                  Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                  Minima maxime quam architecto quo inventore harum ex magni,
+                  dicta impedit.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="portfolio"
+      class="portfolio d-grid place-items-center bg-body-tertiary pt-5 pb-5"
+    >
+      <div class="d-flex flex-column pt-3 pb-3">
+        <div class="d-flex flex-column align-items-center mb-5">
+          <div class="p-2 fs-1 fw-bold">PORTFOLIO</div>
+          <p class="p-2 text-secondary fst-italic fs-5 fw-semibold text-center">
+            Lorem ipsum dolor sit amet consectetur.
+          </p>
+        </div>
+
+        <div class="container text-center ps-4 pe-4 p-sm-0" style="width: 100%">
+          <div class="row g-4">
+            <div class="col-12 col-sm-6 col-lg-4">
+              <div class="card p-0">
+                <img
+                  src="images/threads.jpg"
+                  class="card-img-top img-fluid"
+                  alt="..."
+                />
+                <div class="card-body">
+                  <h5 class="card-title fs-4 fw-bold">Threads</h5>
+                  <p class="card-text fst-italic fw-semibold text-secondary">
+                    Illustration
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+              <div class="card p-0">
+                <img
+                  src="images/explore.jpg"
+                  class="card-img-top img-fluid"
+                  alt="..."
+                />
+                <div class="card-body">
+                  <h5 class="card-title fs-4 fw-bold">Explore</h5>
+                  <p class="card-text fst-italic fw-semibold text-secondary">
+                    Graphic Design
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+              <div class="card p-0">
+                <img src="images/finish.jpg" class="card-img-top" alt="..." />
+                <div class="card-body">
+                  <h5 class="card-title fs-4 fw-bold">Finish</h5>
+                  <p class="card-text fst-italic fw-semibold text-secondary">
+                    Identity
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+              <div class="card p-0">
+                <img
+                  style="width: 100%"
+                  src="images/lines.jpg"
+                  class="card-img-top"
+                  alt="..."
+                />
+                <div class="card-body">
+                  <h5 class="card-title fs-4 fw-bold">Lines</h5>
+                  <p class="card-text fst-italic fw-semibold text-secondary">
+                    Branding
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+              <div class="card p-0">
+                <img
+                  src="images/southwest.jpg"
+                  class="card-img-top"
+                  alt="..."
+                />
+                <div class="card-body">
+                  <h5 class="card-title fs-4 fw-bold">Southwest</h5>
+                  <p class="card-text fst-italic fw-semibold text-secondary">
+                    Website Design
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+              <div class="card p-0">
+                <img src="images/window.jpg" class="card-img-top" alt="..." />
+                <div class="card-body">
+                  <h5 class="card-title fs-4 fw-bold">Window</h5>
+                  <p class="card-text fst-italic fw-semibold text-secondary">
+                    Photography
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="about"
+      class="about d-grid place-items-center pt-5 pb-0 pb-sm-3 pb-xl-5"
+    >
+      <div class="d-flex flex-column pt-3 pb-0 pb-xl-3">
+        <div class="d-flex flex-column align-items-center mb-5">
+          <div class="p-2 fs-1 fw-bold">ABOUT</div>
+          <p class="p-2 text-secondary fst-italic fs-5 fw-semibold text-center">
+            Lorem ipsum dolor sit amet consectetur.
+          </p>
+        </div>
+
+        <div class="container text-center position-relative w-100">
+          <div class="line"></div>
+          <div class="row position-relative mb-5">
+            <div class="col-12 col-md-5">
+              <div class="card border-0 bg-transparent ps-5 ps-md-0">
+                <div class="card-body ps-5 ps-md-0">
+                  <h5 class="card-title fs-3 fw-bold text-start text-md-end">
+                    2009-2011
+                  </h5>
+                  <h5
+                    class="card-subtitle mb-2 text-body-secondary fs-3 fw-bold text-start text-md-end"
+                  >
+                    Our Humble Beginnings
+                  </h5>
+                  <p
+                    class="card-text text-start text-md-end text-body-secondary"
+                  >
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Sunt ut voluptatum eius sapiente, totam reiciendis
+                    temporibus qui quibusdam, recusandae sit vero unde, sed,
+                    incidunt et ea quo dolore laudantium consectetur!
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="intersect">
+              <figure class="figure">
+                <img
+                  src="images/about-1.jpg"
+                  class="figure-img img-fluid rounded-circle border border-5 border-tertiary"
+                  alt=""
+                />
+              </figure>
+            </div>
+          </div>
+
+          <div
+            class="row justify-content-start justify-content-md-end position-relative mb-5"
+          >
+            <div class="col-12 col-md-5">
+              <div class="card border-0 bg-transparent ps-5 ps-md-0">
+                <div class="card-body ps-5 ps-md-0">
+                  <h5 class="card-title fs-3 fw-bold text-start">March 2011</h5>
+                  <h6
+                    class="card-subtitle mb-2 text-body-secondary fs-3 fw-bold text-start"
+                  >
+                    An Agency is Born
+                  </h6>
+                  <p class="card-text text-start text-body-secondary">
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Sunt ut voluptatum eius sapiente, totam reiciendis
+                    temporibus qui quibusdam, recusandae sit vero unde, sed,
+                    incidunt et ea quo dolore laudantium consectetur!
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="intersect">
+              <figure class="figure">
+                <img
+                  src="images/about-2.jpg"
+                  class="figure-img img-fluid rounded-circle border border-5 border-tertiary"
+                  alt=""
+                />
+              </figure>
+            </div>
+          </div>
+
+          <div class="row position-relative mb-5">
+            <div class="col-12 col-md-5">
+              <div class="card border-0 bg-transparent ps-5 ps-md-0">
+                <div class="card-body ps-5 ps-md-0">
+                  <h5 class="card-title fs-3 fw-bold text-start text-md-end">
+                    December 2015
+                  </h5>
+                  <h6
+                    class="card-subtitle mb-2 text-body-secondary fs-3 fw-bold text-start text-md-end"
+                  >
+                    Transition to Full Service
+                  </h6>
+                  <p
+                    class="card-text text-start text-md-end text-body-secondary"
+                  >
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Sunt ut voluptatum eius sapiente, totam reiciendis
+                    temporibus qui quibusdam, recusandae sit vero unde, sed,
+                    incidunt et ea quo dolore laudantium consectetur!
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="intersect">
+              <figure class="figure">
+                <img
+                  src="images/about-3.jpg"
+                  class="figure-img img-fluid rounded-circle border border-5 border-tertiary"
+                  alt=""
+                />
+              </figure>
+            </div>
+          </div>
+
+          <div
+            class="row justify-content-start justify-content-md-end position-relative mb-5"
+          >
+            <div class="col-12 col-md-5">
+              <div class="card border-0 bg-transparent ps-5 ps-md-0">
+                <div class="card-body ps-5 ps-md-0">
+                  <h5 class="card-title fs-3 fw-bold text-start">July 2020</h5>
+                  <h6
+                    class="card-subtitle mb-2 text-body-secondary fs-3 fw-bold text-start"
+                  >
+                    Phase Two Expansion
+                  </h6>
+                  <p class="card-text text-start text-body-secondary">
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Sunt ut voluptatum eius sapiente, totam reiciendis
+                    temporibus qui quibusdam, recusandae sit vero unde, sed,
+                    incidunt et ea quo dolore laudantium consectetur!
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="intersect">
+              <figure class="figure">
+                <img
+                  src="images/about-4.jpg"
+                  class="figure-img img-fluid rounded-circle border border-5 border-tertiary"
+                  alt=""
+                />
+              </figure>
+            </div>
+          </div>
+
+          <div class="row p-5 position-relative">
+            <div class="col-12 col-md-5">
+              <div class="card border-0 p-3 p-sm-5"></div>
+              <div class="intersect">
+                <figure class="figure">
+                  <div
+                    class="border d-flex align-items-center justify-content-center bg-warning border border-5 border-tertiary"
+                  >
+                    <p
+                      class="fs-md-6 fs-xl-5 text-white fw-bold text-center p-2 p-xl-5"
+                    >
+                      Be Part of Our Story!
+                    </p>
+                  </div>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="team"
+      class="team d-grid place-items-center bg-body-tertiary pt-5 pb-5"
+    >
+      <div class="d-flex flex-column pt-3 pb-3">
+        <div class="d-flex flex-column align-items-center mb-5">
+          <div class="p-2 fs-1 fw-bold">OUR AMAZING TEAM</div>
+          <p class="p-2 text-secondary fst-italic fs-5 fw-semibold text-center">
+            Lorem ipsum dolor sit amet consectetur.
+          </p>
+        </div>
+
+        <div class="container text-center ps-4 pe-4 p-sm-0" style="width: 100%">
+          <div class="row g-4">
+            <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
+              <div class="card bg-transparent border-0 p-0">
+                <div class="d-flex align-items-center justify-content-center">
+                  <img
+                    src="images/team1.jpg"
+                    class="card-img-top rounded-circle border border-5 border-tertiary"
+                    style="width: 60%"
+                    alt="..."
+                  />
+                </div>
+                <div class="card-body">
+                  <h5 class="card-title fw-bold">Parveen Anand</h5>
+                  <p class="card-text fw-semibold text-secondary">
+                    Lead Designer
+                  </p>
+                  <div
+                    class="d-flex align-items-center justify-content-center gap-3"
+                  >
+                    <button
+                      type="button"
+                      class="btn btn-dark rounded-circle p-2 text-white"
+                    >
+                      <i class="fa-brands fa-twitter"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-dark rounded-circle p-2 text-white"
+                    >
+                      <i class="fa-brands fa-facebook-f"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-dark rounded-circle p-2 text-white"
+                    >
+                      <i class="fa-brands fa-linkedin-in"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
+              <div class="card bg-transparent border-0 p-0">
+                <div class="d-flex align-items-center justify-content-center">
+                  <img
+                    src="images/team2.jpg"
+                    class="card-img-top rounded-circle border border-5 border-tertiary"
+                    style="width: 60%"
+                    alt="..."
+                  />
+                </div>
+                <div class="card-body">
+                  <h5 class="card-title fw-bold">Diana Petersen</h5>
+                  <p class="card-text fw-semibold text-secondary">
+                    Lead Marketer
+                  </p>
+                  <div
+                    class="d-flex align-items-center justify-content-center gap-3"
+                  >
+                    <button
+                      type="button"
+                      class="btn btn-dark rounded-circle p-2 text-white"
+                    >
+                      <i class="fa-brands fa-twitter"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-dark rounded-circle p-2 text-white"
+                    >
+                      <i class="fa-brands fa-facebook-f"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-dark rounded-circle p-2 text-white"
+                    >
+                      <i class="fa-brands fa-linkedin-in"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
+              <div class="card bg-transparent border-0 p-0">
+                <div class="d-flex align-items-center justify-content-center">
+                  <img
+                    src="images/team3.jpg"
+                    class="card-img-top rounded-circle border border-5 border-tertiary"
+                    style="width: 60%"
+                    alt="..."
+                  />
+                </div>
+                <div class="card-body">
+                  <h5 class="card-title fw-bold">Larry Parker</h5>
+                  <p class="card-text fw-semibold text-secondary">
+                    Lead Developer
+                  </p>
+                  <div
+                    class="d-flex align-items-center justify-content-center gap-3"
+                  >
+                    <button
+                      type="button"
+                      class="btn btn-dark rounded-circle p-2 text-white"
+                    >
+                      <i class="fa-brands fa-twitter"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-dark rounded-circle p-2 text-white"
+                    >
+                      <i class="fa-brands fa-facebook-f"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-dark rounded-circle p-2 text-white"
+                    >
+                      <i class="fa-brands fa-linkedin-in"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center justify-content-center">
+          <p class="p-5 text-secondary fst-italic fw-semibold text-center">
+            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aut eaque,
+            laboriosam veritatis, quos non quis ad perspiciatis, totam corporis
+            ea, alias ut unde.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="company d-grid place-items-center pt-3 pb-3">
+      <div class="container text-center">
+        <div class="row">
+          <div class="col-12 col-sm-4 col-md-3">
+            <div class="figure" style="height: 100px; width: 180px">
+              <img
+                src="images/microsoft.png"
+                class="figure-img img-fluid h-100 object-fit-contain"
+                alt="..."
+              />
+            </div>
+          </div>
+          <div class="col-12 col-sm-4 col-md-3">
+            <div class="figure" style="height: 110px; width: 180px">
+              <img
+                src="images/google.png"
+                class="figure-img img-fluid h-100 object-fit-contain"
+                alt="..."
+              />
+            </div>
+          </div>
+          <div class="col-12 col-sm-4 col-md-3">
+            <figure class="figure" style="height: 100px; width: 180px">
+              <img
+                src="images/facebook.png"
+                class="figure-img img-fluid h-100 object-fit-contain"
+                alt="..."
+              />
+            </figure>
+          </div>
+          <div class="col-12 col-sm-4 col-md-3">
+            <figure class="figure p-4" style="height: 90px; width: 180px">
+              <img
+                src="images/ibm.png"
+                class="figure-img img-fluid object-fit-contain h-100"
+                alt="..."
+              />
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact d-grid place-items-center p-5 p-xl-5">
+      <div class="d-flex flex-column pt-xl-3 pb-xl-3 ps-xl-5 pe-xl-5">
+        <div class="d-flex flex-column align-items-center mb-5">
+          <div class="p-2 fs-1 fw-bold text-white">CONTACT US</div>
+          <p class="p-2 text-secondary fst-italic fs-5 fw-semibold text-center">
+            Lorem ipsum dolor sit amet consectetur.
+          </p>
+        </div>
+
+        <div
+          class="d-flex flex-column flex-xl-row align-items-center justify-content-center gap-3 w-100"
+        >
+          <div class="d-flex flex-column gap-3 w-100">
+            <div class="mb-2 w-100">
+              <input
+                type="text"
+                class="form-control p-3"
+                id="exampleFormControlInput1"
+                placeholder="Your Name *"
+              />
+            </div>
+
+            <div class="mb-2">
+              <input
+                type="email"
+                class="form-control p-3"
+                id="exampleFormControlInput1"
+                placeholder="Your Email *"
+              />
+            </div>
+
+            <div class="mb-2">
+              <input
+                type="tel"
+                class="form-control p-3"
+                id="exampleFormControlInput1"
+                placeholder="Your Phone *"
+              />
+            </div>
+          </div>
+
+          <div class="mb-2 w-100">
+            <textarea
+              class="form-control p-3"
+              id="exampleFormControlTextarea1"
+              rows="8"
+              placeholder="Your Message *"
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center justify-content-center">
+          <button
+            type="button"
+            class="btn btn-warning text-white fw-bold p-3 p-sm-4 ps-sm-5 pe-sm-5 m-4"
+          >
+            SEND MESSAGE
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="d-grid place-items-center p-5 bg-body-tertiary">
+      <div
+        class="d-flex flex-column flex-lg-row align-items-center justify-content-between gap-2 ps-sm-5 pe-sm-5"
+      >
+        <div class="d-flex align-items-center justify-content-center">
+          <p class="text-center pt-3">Copyright &copy; Your Website 2025</p>
+        </div>
+
+        <div>
+          <div class="d-flex align-items-center justify-content-center gap-3">
+            <button
+              type="button"
+              class="btn btn-dark rounded-circle p-2 text-white"
+            >
+              <i class="fa-brands fa-twitter"></i>
+            </button>
+            <button
+              type="button"
+              class="btn btn-dark rounded-circle p-2 text-white"
+            >
+              <i class="fa-brands fa-facebook-f"></i>
+            </button>
+            <button
+              type="button"
+              class="btn btn-dark rounded-circle p-2 text-white"
+            >
+              <i class="fa-brands fa-linkedin-in"></i>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div
+            class="d-flex flex-column flex-sm-row align-items-center gap-sm-3"
+          >
+            <p class="pt-sm-3">Privacy Policy</p>
+            <p class="pt-sm-3">Terms of Use</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
